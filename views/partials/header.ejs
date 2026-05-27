@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Ad<span>Agency</span></a>
+    <nav class="nav">
+      <a href="/services">Услуги</a>
+      <a href="/cases">Кейсы</a>
+      <a href="/#consultation">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <% if (user) { %>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin" class="btn btn-outline btn-sm">Админка</a>
+        <% } else { %>
+          <a href="/profile" class="btn btn-outline btn-sm">Профиль</a>
+        <% } %>
+        <form action="/auth/logout" method="POST" style="display:inline">
+          <button class="btn btn-ghost btn-sm">Выйти</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/login" class="btn btn-outline btn-sm">Войти</a>
+        <a href="/auth/register" class="btn btn-primary btn-sm">Регистрация</a>
+      <% } %>
+    </div>
+    <button class="burger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

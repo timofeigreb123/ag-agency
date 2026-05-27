@@ -1,0 +1,86 @@
+<%- include('../partials/admin_head', { title: 'Заказы' }) %>
+<%- include('../partials/admin_sidebar', { page: 'orders' }) %>
+
+<div class="admin-main">
+  <div class="admin-topbar">
+    <h2>Управление заказами</h2>
+  </div>
+
+  <div class="filter-bar">
+    <a href="/admin/orders"                    class="btn btn-sm <%= !status              ? 'btn-primary' : 'btn-outline' %>">Все</a>
+    <a href="/admin/orders?status=pending"     class="btn btn-sm <%= status==='pending'     ? 'btn-primary' : 'btn-outline' %>">Ожидают</a>
+    <a href="/admin/orders?status=in_progress" class="btn btn-sm <%= status==='in_progress' ? 'btn-primary' : 'btn-outline' %>">В работе</a>
+    <a href="/admin/orders?status=completed"   class="btn btn-sm <%= status==='completed'   ? 'btn-primary' : 'btn-outline' %>">Завершены</a>
+    <a href="/admin/orders?status=cancelled"   class="btn btn-sm <%= status==='cancelled'   ? 'btn-primary' : 'btn-outline' %>">Отменены</a>
+  </div>
+
+  <% if (typeof updated !== 'undefined' && updated) { %>
+  <div class="alert alert-success">Статус заказа обновлён.</div>
+  <% } %>
+
+  <div class="card">
+    <% if (!orders.length) { %>
+    <div class="empty-state-sm"><p>Заказов не найдено</p></div>
+    <% } else { %>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr><th>Клиент</th><th>Услуга</th><th>Сумма</th><th>Статус</th><th>Комментарий</th><th>Дата</th><th>Действие</th></tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(o => { %>
+          <tr>
+            <td>
+              <div><strong><%= o.user_name %></strong></div>
+              <div class="text-secondary" style="font-size:.78rem"><%= o.user_email %></div>
+            </td>
+            <td><%= o.service_name %></td>
+            <td>$<%= parseFloat(o.amount).toLocaleString() %></td>
+            <td><span class="status-badge status-<%= o.status %>"><%= o.status %></span></td>
+            <td class="text-secondary" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+              <%= o.comment || '—' %>
+            </td>
+            <td class="text-secondary"><%= new Date(o.created_at).toLocaleDateString('ru-RU') %></td>
+            <td>
+              <button class="btn btn-sm btn-outline" onclick="openStatusModal('<%= o.id %>','<%= o.status %>','<%= (o.admin_comment||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'") %>')">
+                Изменить
+              </button>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<div id="statusModal" class="modal" style="display:none">
+  <div class="modal-overlay" onclick="closeStatusModal()"></div>
+  <div class="modal-box">
+    <h3>Обновить статус заказа</h3>
+    <form id="statusForm" method="POST">
+      <div class="form-group">
+        <label>Статус</label>
+        <select name="status" id="statusSelect">
+          <option value="pending">pending — Ожидает</option>
+          <option value="in_progress">in_progress — В работе</option>
+          <option value="completed">completed — Завершён</option>
+          <option value="cancelled">cancelled — Отменён</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Комментарий администратора</label>
+        <textarea name="admin_comment" id="adminCommentField" rows="3" placeholder="Добавьте комментарий для клиента..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeStatusModal()">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

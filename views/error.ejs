@@ -1,0 +1,15 @@
+<%- include('partials/head', { title: String(code) }) %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="section" style="min-height:60vh;display:flex;align-items:center">
+    <div class="container text-center">
+      <div class="error-code"><%= code %></div>
+      <h2><%= message %></h2>
+      <p class="text-secondary" style="margin-bottom:2rem">Возможно, страница была удалена или вы ввели неверный адрес</p>
+      <a href="/" class="btn btn-primary btn-lg">На главную</a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

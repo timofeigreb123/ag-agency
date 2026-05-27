@@ -1,0 +1,34 @@
+<%- include('partials/head', { title: 'Войти' }) %>
+<body class="auth-page">
+
+<div class="auth-container">
+  <div class="auth-box">
+    <a href="/" class="logo" style="margin-bottom:1.5rem;display:inline-block">Ad<span>Agency</span></a>
+    <h2>Войдите в аккаунт</h2>
+    <p class="auth-sub">Нет аккаунта? <a href="/auth/register">Зарегистрируйтесь</a></p>
+
+    <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/auth/login" method="POST">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="you@company.ru" required autofocus>
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Войти</button>
+    </form>
+
+    <div class="auth-hint">
+      <small>Демо-аккаунт: <code>admin@admin.com</code> / <code>admin123</code></small>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
