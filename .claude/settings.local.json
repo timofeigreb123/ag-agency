@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"d:\\\\work\\\\ag-node\" -Force)",
+      "Bash(Select-Object Name, FullName)",
+      "Bash(pip show *)",
+      "Bash(pip install *)",
+      "Bash(python generate_report.py)",
+      "Bash(python -c \"import os; path = r'd:\\\\work\\\\ag-node'; files = os.listdir\\(path\\); [print\\(f\\) for f in files if f.endswith\\('.docx'\\)]\")",
+      "Bash(python -c ' *)"
+    ]
+  }
+}

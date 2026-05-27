@@ -1,0 +1,49 @@
+<%- include('../partials/admin_head', { title: 'Заявки' }) %>
+<%- include('../partials/admin_sidebar', { page: 'consultations' }) %>
+
+<div class="admin-main">
+  <div class="admin-topbar">
+    <h2>Заявки с сайта</h2>
+    <span class="text-secondary">Всего: <%= consultations.length %></span>
+  </div>
+
+  <div class="card">
+    <% if (!consultations.length) { %>
+    <div class="empty-state-sm"><p>Заявок пока нет</p></div>
+    <% } else { %>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead><tr><th>Имя</th><th>Телефон</th><th>Email</th><th>Сообщение</th><th>Статус</th><th>Дата</th><th>Действие</th></tr></thead>
+        <tbody>
+          <% consultations.forEach(c => { %>
+          <tr>
+            <td><strong><%= c.name %></strong></td>
+            <td class="text-secondary"><%= c.phone %></td>
+            <td class="text-secondary"><%= c.email %></td>
+            <td class="text-secondary" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="<%= c.message %>">
+              <%= c.message || '—' %>
+            </td>
+            <td><span class="status-badge status-<%= c.status === 'new' ? 'pending' : c.status === 'done' ? 'completed' : 'in_progress' %>"><%= c.status %></span></td>
+            <td class="text-secondary"><%= new Date(c.created_at).toLocaleDateString('ru-RU') %></td>
+            <td>
+              <form action="/admin/consultations/<%= c.id %>/status" method="POST" style="display:flex;gap:.4rem;align-items:center">
+                <select name="status" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-primary);border-radius:6px;padding:.25rem .5rem;font-size:.8rem">
+                  <option value="new"    <%= c.status==='new'    ? 'selected':'' %>>new</option>
+                  <option value="called" <%= c.status==='called' ? 'selected':'' %>>called</option>
+                  <option value="done"   <%= c.status==='done'   ? 'selected':'' %>>done</option>
+                </select>
+                <button class="btn btn-sm btn-primary" type="submit">OK</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

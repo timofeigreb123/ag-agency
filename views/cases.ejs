@@ -1,0 +1,58 @@
+<%- include('partials/head', { title: 'Кейсы' }) %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="badge">Портфолио</div>
+      <h1>Наши кейсы</h1>
+      <p>Реальные результаты для реальных компаний</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <% if (!cases.length) { %>
+      <div class="empty-state">
+        <div class="empty-icon">📁</div>
+        <h3>Кейсы появятся скоро</h3>
+        <p>Мы готовим описания наших лучших проектов</p>
+      </div>
+      <% } else { %>
+      <div class="cases-grid">
+        <% cases.forEach((c, i) => { %>
+        <div class="case-card-full">
+          <div class="case-num">0<%= i+1 %></div>
+          <div class="case-body">
+            <div class="case-meta">
+              <span class="badge-sm"><%= c.category || 'marketing' %></span>
+              <span class="case-date"><%= new Date(c.created_at).toLocaleDateString('ru-RU', {year:'numeric',month:'long'}) %></span>
+            </div>
+            <h3><%= c.title %></h3>
+            <p><%= c.description %></p>
+            <div class="case-results">
+              <% Object.entries(c.results).forEach(([k, v]) => { %>
+              <div class="result-item">
+                <span class="result-value"><%= v %></span>
+                <span class="result-key"><%= k.replace(/_/g,' ') %></span>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container text-center">
+      <h2>Готовы стать следующим кейсом?</h2>
+      <p style="margin-bottom:2rem;color:var(--text-secondary)">Свяжитесь с нами и обсудим ваш проект</p>
+      <a href="/#consultation" class="btn btn-primary btn-lg">Получить консультацию</a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

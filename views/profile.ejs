@@ -1,0 +1,65 @@
+<%- include('partials/head', { title: 'Профиль' }) %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="badge">Личный кабинет</div>
+      <h1>Добро пожаловать, <%= user.name %></h1>
+      <p><%= user.email %> &nbsp;·&nbsp; <span class="role-badge role-<%= user.role %>"><%= user.role %></span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="profile-grid">
+        <aside class="profile-sidebar">
+          <div class="card">
+            <div class="profile-avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+            <h3><%= user.name %></h3>
+            <p class="text-secondary"><%= user.email %></p>
+            <% if (user.company_name) { %><p class="text-secondary"><%= user.company_name %></p><% } %>
+            <% if (user.phone) { %><p class="text-secondary"><%= user.phone %></p><% } %>
+            <div class="profile-actions">
+              <a href="/profile/orders" class="btn btn-outline btn-full btn-sm">Мои заказы</a>
+              <a href="/services" class="btn btn-primary btn-full btn-sm">Заказать услугу</a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="profile-content">
+          <div class="card">
+            <div class="card-header-row">
+              <h3>Последние заказы</h3>
+              <a href="/profile/orders" class="btn btn-sm btn-outline">Все заказы</a>
+            </div>
+            <% if (!orders.length) { %>
+            <div class="empty-state-sm">
+              <p>У вас пока нет заказов</p>
+              <a href="/services" class="btn btn-primary btn-sm">Заказать услугу</a>
+            </div>
+            <% } else { %>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Услуга</th><th>Сумма</th><th>Статус</th><th>Дата</th></tr></thead>
+                <tbody>
+                  <% orders.forEach(o => { %>
+                  <tr>
+                    <td><%= o.service_name %></td>
+                    <td>$<%= parseFloat(o.amount).toLocaleString() %></td>
+                    <td><span class="status-badge status-<%= o.status %>"><%= o.status %></span></td>
+                    <td class="text-secondary"><%= new Date(o.created_at).toLocaleDateString('ru-RU') %></td>
+                  </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,55 @@
+<%- include('partials/head', { title: 'Мои заказы' }) %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="badge">Личный кабинет</div>
+      <h1>Мои заказы</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <% if (typeof success !== 'undefined' && success) { %>
+      <div class="alert alert-success">Заказ успешно оформлен! Мы свяжемся с вами в ближайшее время.</div>
+      <% } %>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h3>Все заказы</h3>
+          <a href="/services" class="btn btn-primary btn-sm">+ Новый заказ</a>
+        </div>
+
+        <% if (!orders.length) { %>
+        <div class="empty-state-sm">
+          <p>У вас пока нет заказов</p>
+          <a href="/services" class="btn btn-primary btn-sm">Заказать услугу</a>
+        </div>
+        <% } else { %>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr><th>Услуга</th><th>Категория</th><th>Сумма</th><th>Статус</th><th>Комментарий менеджера</th><th>Дата</th></tr>
+            </thead>
+            <tbody>
+              <% orders.forEach(o => { %>
+              <tr>
+                <td><strong><%= o.service_name %></strong></td>
+                <td><span class="badge-sm"><%= o.category %></span></td>
+                <td>$<%= parseFloat(o.amount).toLocaleString() %></td>
+                <td><span class="status-badge status-<%= o.status %>"><%= o.status %></span></td>
+                <td class="text-secondary"><%= o.admin_comment || '—' %></td>
+                <td class="text-secondary"><%= new Date(o.created_at).toLocaleDateString('ru-RU') %></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
